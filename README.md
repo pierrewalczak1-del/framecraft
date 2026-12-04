@@ -17,4 +17,4 @@ Runs entirely client-side on HTML5 Canvas — zero uploads, zero account, zero m
 
 ## FrameCraft Pro (Lifetime One-Time Pack — $15)
 Need clean zero-watermark exports, 3x/4K Retina resolution, batch multi-slide deck export, all Pro studio presets, plus a single-file offline HTML app & commercial source license?  
-Grab the one-time Lifetime Pro Pack from the app's **Get Pro** button.
+👉 **Get the Lifetime Pro Pack ($15 once, no subscription):** https://payhip.com/b/ayU4o

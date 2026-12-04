@@ -6,8 +6,8 @@ window.FRAMECRAFT_CONFIG = {
   siteUrl: "https://pierrewalczak1-del.github.io/framecraft/",
   repoUrl: "https://github.com/pierrewalczak1-del/framecraft",
   proPriceDisplay: "$15",
-  proCheckoutUrl: "https://payhip.com/b/PENDING_SETUP",
-  proCheckoutReady: false,
+  proCheckoutUrl: "https://payhip.com/b/ayU4o",
+  proCheckoutReady: true,
   // Set true in the standalone Pro offline build
   preUnlockedPro: false
 };
