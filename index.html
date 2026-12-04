@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameCraft Studio — Local-First Screenshot, Device Mockup & OG Image Studio</title>
+  <meta name="description" content="Turn raw screenshots into studio-grade macOS/browser/iPhone mockups, Product Hunt slides, and OpenGraph cards. 100% local in your browser. No signup. No subscription.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FrameCraft Studio — Local-First Screenshot & Mockup Studio">
+  <meta property="og:description" content="Create studio-grade screenshots, device mockups, privacy-blurred docs, and OG images 100% locally in your browser. Free web app + $15 lifetime offline Pro.">
+  <meta property="og:url" content="https://pierrewalczak1-del.github.io/framecraft/">
+  <meta property="og:image" content="https://pierrewalczak1-del.github.io/framecraft/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FrameCraft Studio — Local-First Screenshot & Mockup Studio">
+  <meta name="twitter:description" content="No uploads, no login, no $12/mo subscription. Paste a screenshot and export studio mockups in seconds.">
+  <meta name="twitter:image" content="https://pierrewalczak1-del.github.io/framecraft/og-cover.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='16' width='36' height='32' rx='6' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='22' cy='23' r='2.5' fill='white'/%3E%3Ccircle cx='29' cy='23' r='2.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">▣</div>
+      <span>FrameCraft Studio</span>
+      <span class="badge-pill" id="editionBadge">100% Local • Free</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="#pricing">Pricing</a>
+      <button class="btn btn-sm" id="openUnlockBtn" type="button">Enter License Key</button>
+      <button class="btn btn-pro btn-sm" id="topProBtn" type="button">⚡ Get Pro — $15 Once</button>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <aside class="sidebar" aria-label="Studio Controls">
+      <!-- Source -->
+      <section class="panel-section">
+        <div class="panel-title">
+          <span>1. Screenshot Source</span>
+          <span style="font-size:10px;color:var(--cyan);">Ctrl+V supported</span>
+        </div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload or drop screenshot">
+          <div class="dropzone-main">Drop, click, or paste image</div>
+          <div class="dropzone-sub">PNG, JPG, WebP • Processed 100% on-device</div>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+        <div class="sample-row">
+          <button class="chip-btn active" data-sample="saas" type="button">SaaS UI</button>
+          <button class="chip-btn" data-sample="code" type="button">Terminal</button>
+          <button class="chip-btn" data-sample="mobile" type="button">Mobile</button>
+        </div>
+      </section>
+
+      <!-- Presets -->
+      <section class="panel-section">
+        <div class="panel-title">
+          <span>2. Studio Presets</span>
+          <span style="font-size:10px;">Click to preview</span>
+        </div>
+        <div class="grid-2" id="presetGrid"></div>
+      </section>
+
+      <!-- Frame & Aspect -->
+      <section class="panel-section">
+        <div class="panel-title"><span>3. Frame &amp; Canvas Ratio</span></div>
+        <div class="grid-2" id="frameGrid">
+          <button class="chip-btn active" data-frame="macos-dark" type="button">macOS Dark</button>
+          <button class="chip-btn" data-frame="macos-light" type="button">macOS Light</button>
+          <button class="chip-btn" data-frame="browser" type="button">Browser Bar</button>
+          <button class="chip-btn" data-frame="glass" type="button">Glass Bezel</button>
+          <button class="chip-btn" data-frame="iphone" type="button">Phone Frame</button>
+          <button class="chip-btn" data-frame="none" type="button">Clean / None</button>
+        </div>
+        <div id="browserUrlWrap" style="display:none;">
+          <input type="text" id="browserUrlInput" class="text-input" value="app.framecraft.dev/dashboard" placeholder="yourapp.com/demo" aria-label="Browser URL">
+        </div>
+        <div class="grid-3" id="ratioGrid">
+          <button class="chip-btn active" data-ratio="auto" type="button">Auto</button>
+          <button class="chip-btn" data-ratio="16:9" type="button">16:9</button>
+          <button class="chip-btn" data-ratio="og" type="button">OG 1200</button>
+          <button class="chip-btn" data-ratio="ph" type="button">PH Slide</button>
+          <button class="chip-btn" data-ratio="1:1" type="button">1:1</button>
+          <button class="chip-btn" data-ratio="4:5" type="button">4:5</button>
+        </div>
+      </section>
+
+      <!-- Background -->
+      <section class="panel-section">
+        <div class="panel-title">
+          <span>4. Backdrop</span>
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;text-transform:none;letter-spacing:0;">
+            <span>Custom</span>
+            <input type="color" id="customColorInput" value="#1e1b4b" style="width:20px;height:18px;border:none;background:none;cursor:pointer;">
+          </label>
+        </div>
+        <div class="swatch-grid" id="bgSwatches"></div>
+        <label class="toggle-row">
+          <span>Subtle film grain texture</span>
+          <input type="checkbox" id="noiseToggle" checked>
+        </label>
+        <label class="toggle-row">
+          <span>Ambient radial spotlight</span>
+          <input type="checkbox" id="spotlightToggle" checked>
+        </label>
+      </section>
+
+      <!-- Geometry -->
+      <section class="panel-section">
+        <div class="panel-title"><span>5. Geometry &amp; Depth</span></div>
+        <div class="control-row">
+          <div class="control-header"><span>Padding</span><strong id="valPadding">72px</strong></div>
+          <input type="range" id="rangePadding" min="0" max="160" value="72">
+        </div>
+        <div class="control-row">
+          <div class="control-header"><span>Corner Radius</span><strong id="valRadius">16px</strong></div>
+          <input type="range" id="rangeRadius" min="0" max="40" value="16">
+        </div>
+        <div class="control-row">
+          <div class="control-header"><span>Shadow Depth</span><strong id="valShadow">65%</strong></div>
+          <input type="range" id="rangeShadow" min="0" max="100" value="65">
+        </div>
+        <div class="control-row">
+          <div class="control-header"><span>Tilt / Angle</span><strong id="valTilt">0°</strong></div>
+          <input type="range" id="rangeTilt" min="-12" max="12" value="0">
+        </div>
+        <div class="control-row">
+          <div class="control-header"><span>Window Scale</span><strong id="valScale">100%</strong></div>
+          <input type="range" id="rangeScale" min="65" max="115" value="100">
+        </div>
+      </section>
+
+      <!-- Launch Caption / OG Overlay -->
+      <section class="panel-section">
+        <div class="panel-title"><span>6. Title / Launch Banner</span></div>
+        <input type="text" id="badgeTextInput" class="text-input" placeholder="Badge (e.g. NEW IN v2.4)" value="">
+        <input type="text" id="headlineInput" class="text-input" placeholder="Headline (great for Product Hunt / OG)" value="">
+        <input type="text" id="subheadInput" class="text-input" placeholder="Short subtitle..." value="">
+        <div class="grid-2">
+          <button class="chip-btn active" data-textpos="top" type="button">Text Top</button>
+          <button class="chip-btn" data-textpos="bottom" type="button">Text Bottom</button>
+        </div>
+        <label class="toggle-row" id="watermarkRow">
+          <span>Show subtle corner badge <span class="badge-pro">Pro hides</span></span>
+          <input type="checkbox" id="watermarkToggle" checked>
+        </label>
+      </section>
+    </aside>
+
+    <!-- Main Stage -->
+    <section class="stage-column">
+      <div class="stage-toolbar">
+        <div class="tool-group" aria-label="Annotation tools">
+          <button class="btn btn-sm active" data-tool="none" type="button">✋ View</button>
+          <button class="btn btn-sm" data-tool="blur" type="button" title="Drag on screenshot to redact API keys or emails">🕶️ Privacy Blur</button>
+          <button class="btn btn-sm" data-tool="box" type="button" title="Drag to highlight a UI region">⬜ Highlight</button>
+          <button class="btn btn-sm" data-tool="step" type="button" title="Click to place numbered step badges">① Step Pin</button>
+          <button class="btn btn-ghost btn-sm" id="undoAnnoBtn" type="button">↩ Undo</button>
+          <button class="btn btn-ghost btn-sm" id="clearAnnoBtn" type="button">Clear</button>
+        </div>
+
+        <div class="tool-group" aria-label="Export actions">
+          <select id="exportScale" class="text-input" style="width:auto;padding:6px 8px;" aria-label="Export resolution">
+            <option value="1">1x HD</option>
+            <option value="2" selected>2x Retina</option>
+            <option value="3">3x 4K (Pro)</option>
+          </select>
+          <select id="exportFormat" class="text-input" style="width:auto;padding:6px 8px;" aria-label="Export format">
+            <option value="png" selected>PNG</option>
+            <option value="webp">WebP</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+          <button class="btn btn-sm" id="copyBtn" type="button">📋 Copy</button>
+          <button class="btn btn-primary btn-sm" id="downloadBtn" type="button">⬇ Export Image</button>
+        </div>
+      </div>
+
+      <div class="stage-canvas-wrap">
+        <div class="canvas-frame">
+          <canvas id="previewCanvas" width="1280" height="800"></canvas>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <div class="slide-strip" id="slideStrip">
+          <span style="font-weight:600;color:var(--text);">Deck:</span>
+          <button class="slide-pill active" data-slide="0" type="button">Slide 1</button>
+          <button class="btn btn-ghost btn-sm" id="addSlideBtn" type="button">+ Add Slide</button>
+          <button class="btn btn-sm" id="exportDeckBtn" type="button">📦 Export All Slides <span class="badge-pro">Pro</span></button>
+        </div>
+        <div id="canvasMeta">1280 × 800 px • Local Canvas</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Below the fold: Concise Product & Pricing Section -->
+  <section class="landing-section" id="pricing">
+    <div class="section-header">
+      <span class="badge-pill">Zero Uploads • Zero Account • Zero Monthly Fee</span>
+      <h2>Stop paying $12/month just to frame screenshots.</h2>
+      <p>FrameCraft Studio runs 100% locally in your browser via HTML5 Canvas. Paste sensitive dashboards, redact secrets with Privacy Blur, and ship crisp launch visuals in seconds.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>True Local-First Privacy</h3>
+        <p>Your screenshots never touch an external server. Built-in Privacy Blur lets you pixelate API keys, customer emails, and tokens before sharing.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Built for Shippers</h3>
+        <p>One-click aspect ratios for OpenGraph (1200×630), Product Hunt gallery slides (1270×760), changelogs, and documentation callouts.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">💎</div>
+        <h3>Own It Forever</h3>
+        <p>Use the web studio free forever, or grab the $15 Lifetime Pro Pack for the standalone offline HTML app, 4K export, batch slides, and full source code.</p>
+      </article>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <h3 style="margin:0 0 4px;">Free Web Studio</h3>
+          <div style="color:var(--text-muted);font-size:13px;">Everything you need for daily screenshots</div>
+        </div>
+        <div class="price-amount">$0 <span>forever</span></div>
+        <ul class="check-list">
+          <li>100% local processing (zero uploads, zero login)</li>
+          <li>All 6 window &amp; device frames (macOS, Browser, iPhone, Glass)</li>
+          <li>Privacy Blur, Highlight Box &amp; Step Pin annotations</li>
+          <li>1x &amp; 2x Retina PNG / WebP / JPEG exports + clipboard copy</li>
+          <li>Includes subtle corner badge on exports</li>
+        </ul>
+        <a href="#" class="btn btn-block" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Keep Using Free Studio ↑</a>
+      </div>
+
+      <div class="price-card featured">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 style="margin:0 0 4px;">FrameCraft Pro — Lifetime Pack</h3>
+            <div style="color:var(--text-muted);font-size:13px;">Pay once. Own the offline app + full source code.</div>
+          </div>
+          <span class="badge-pro">Best Value</span>
+        </div>
+        <div class="price-amount">$15 <span>USD one-time • no subscription</span></div>
+        <ul class="check-list">
+          <li><strong>Zero watermark</strong> on every export (or add your own custom brand)</li>
+          <li><strong>3x / 4K Ultra-HD</strong> export + <strong>Batch Multi-Slide Deck Export</strong></li>
+          <li><strong>All 32 Pro Studio Presets</strong> (Linear, Raycast, Keynote, Stripe, Vercel...)</li>
+          <li><strong>Standalone Offline Pro App</strong> (double-click HTML, works on flights / air-gapped machines)</li>
+          <li><strong>Full source code + Commercial License</strong> + instant Web Unlock Key</li>
+        </ul>
+        <button class="btn btn-pro btn-block" id="pricingProBtn" type="button">⚡ Get FrameCraft Pro — $15 Once</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    FrameCraft Studio v1.0 — 100% client-side HTML5 Canvas • No cookies, no tracking, no image uploads.
+  </footer>
+
+  <!-- Pro Upgrade & License Modal -->
+  <div class="modal-backdrop" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge-pro">One-Time Purchase • $15 USD</span>
+          <h3 id="proModalTitle" style="margin-top:8px;">Unlock FrameCraft Pro</h3>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="closeModalBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p style="margin:0;color:var(--text-muted);font-size:13.5px;" id="proModalReason">
+        Remove the corner badge, unlock 4K Retina exports, all Pro Studio presets, batch multi-slide export, plus the standalone offline app &amp; commercial source code.
+      </p>
+      <ul class="check-list">
+        <li>Instant download via Payhip (PayPal / Card) — no subscription</li>
+        <li>Includes <code>framecraft-pro-offline.html</code> + full source ZIP</li>
+        <li>Includes your instant License Key to unlock this web studio too</li>
+      </ul>
+      <a class="btn btn-pro btn-block" id="checkoutLinkBtn" href="#" target="_blank" rel="noopener">⚡ Buy Lifetime Pro Pack ($15 USD)</a>
+      <div id="checkoutPendingNote" style="display:none;font-size:12px;color:var(--amber);background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.28);padding:9px 11px;border-radius:8px;">
+        Checkout link is being finalized. Check back shortly or enter an existing license key below.
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:14px;">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:7px;">Already have a Pro License Key?</div>
+        <div class="key-box">
+          <input type="text" id="licenseKeyInput" class="text-input" placeholder="FC-PRO-XXXX-XXXX">
+          <button class="btn btn-primary btn-sm" id="activateKeyBtn" type="button">Activate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
